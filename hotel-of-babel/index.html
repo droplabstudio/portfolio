@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Hotel of Babel</title>
 <meta name="claude:search" content="The Hotel of Babel: an endless skyscraper hotel that holds every possible room layout, after the Library of Babel. Scroll a full-screen engraved drawing of the tower from the ground to the roof, enter any floor, hallway and door, search by floor and room number, or place real-sized beds, tables, sofas and TVs and find the exact door where that room already exists. Black-and-white engraved drawings on a plain early-web page.">
@@ -289,7 +291,7 @@ const hs=d=>{let h=0;for(let i=0;i<N;i++)h+=d[i];return h%NS};
 function roomOf(i){i=mod(i);const j=i%M0,d=digitsOf(j);return build(d,(Number(i/M0)+hs(d))%NS)}
 function doorOfRoom(ps,s=ps.shape|0){const d=canon(ps),j=doorOf(d);return BigInt(((s-hs(d))%NS+NS)%NS)*M0+j}
 function randBig(){const a=new Uint32Array(N+1);crypto.getRandomValues(a);return fromDigits(Array.from(a.subarray(0,N),v=>v%K))+BigInt(a[N]%NS)*M0}
-function parse36(s){s=s.trim().toLowerCase().replace(/^#?r-/,'');if(!/^[0-9a-z]+$/.test(s))return null;let x=0n;for(const ch of s)x=x*36n+BigInt(parseInt(ch,36));return x<M?x:null}
+function parse36(s){s=s.trim().toLowerCase().replace(/^#?r-/,'');if(s.length>200||!/^[0-9a-z]+$/.test(s))return null;let x=0n;for(const ch of s)x=x*36n+BigInt(parseInt(ch,36));return x<M?x:null}
 function scatter(fixed,p,pool,rots,s=0){const cov=SH[s].mask.slice(),ps=fixed.slice();ps.shape=s;fixed.forEach(q=>mark(cov,q.x,q.y,q.fw,q.fh));
  for(let i=0;i<N;i++){if(cov[i]||Math.random()>=p)continue;const it=pool[Math.floor(Math.random()*pool.length)],v=vOf(it,rots?rots[ITEMS.indexOf(it)]:Math.floor(Math.random()*4)),V=VARS[v],x=i%W,y=i/W|0;
   if(fits(cov,x,y,V.fw,V.fh)){mark(cov,x,y,V.fw,V.fh);ps.push({v,x,y,...V})}}return ps}
@@ -639,7 +641,7 @@ $('qH').innerHTML=ROMAN.map((r,i)=>`<option value="${i}">${r}</option>`).join(''
 $('qR').innerHTML=Array.from({length:16},(_,i)=>`<option value="${i}">${i+1}</option>`).join('');
 function fillSearch(){$('qF').value=floor.toString();$('qH').value=hl;$('qR').value=rm;$('qErr').textContent=''}
 $('qTop').textContent=`Floors run from 1 to ${fmtF(TOPFLOOR)}: the top floor number is ${TOPFLOOR.toString().length} digits long. Type or paste any of them.`;
-$('srch').onsubmit=e=>{e.preventDefault();const s=$('qF').value.replace(/[^0-9]/g,'');if(!s||BigInt(s)<1n){$('qErr').textContent='Floors start at 1.';return}
+$('srch').onsubmit=e=>{e.preventDefault();const s=$('qF').value.replace(/[^0-9]/g,'').slice(0,400);if(!s||BigInt(s)<1n){$('qErr').textContent='Floors start at 1.';return}
  const F=BigInt(s);if(F>TOPFLOOR){$('qErr').textContent=`The top floor is ${fmtF(TOPFLOOR)}.`;return}const i=idxOf(F,+$('qH').value,+$('qR').value);
  if(i>=M){$('qErr').textContent='That door is bricked up: the tower ends just before it.';return}openRoom(i)};
 $('qF').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('srch').requestSubmit()}});
