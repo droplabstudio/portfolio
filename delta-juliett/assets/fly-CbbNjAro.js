@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-BnyTyFZV.js";location.replace(`../${location.search}`);

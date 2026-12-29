@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; worker-src &#39;self&#39; blob:; img-src &#39;self&#39; blob: data:; connect-src &#39;self&#39; blob: data:; style-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A starfighter you fly with a DJ controller. Plays in the browser, with a keyboard, mouse or gamepad too." />
+    <meta name="theme-color" content="#04070d" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="DELTA JULIETT" />
+    <meta property="og:description" content="A starfighter you fly with a DJ controller." />
+    <title>DELTA JULIETT</title>
+    <script type="module" crossorigin src="./assets/main-We0d_SF4.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="./assets/emulator-D5fqfypc.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CdZ9ktUY.js">
+    <link rel="stylesheet" crossorigin href="./assets/preload-helper-C3auh6EY.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-Dfi7qYpg.css">
+  </head>
+  <body class="fly">
+    <canvas id="stage" tabindex="0" aria-label="Flight view"></canvas>
+    <p id="spoken" class="spoken" role="status"></p>
+
+    <nav class="fly-tools" id="tools" aria-label="Flight" hidden>
+      <button id="pause">Pause</button>
+      <button id="show-deck">Deck</button>
+    </nav>
+    <div id="deck-panel" class="deck-panel" hidden></div>
+
+    <div id="check" class="check" hidden>
+      <div class="check-words">
+        <h1 data-letters="Set your deck straight">Set your deck straight</h1>
+        <ul>
+          <li>Both volume faders all the way down</li>
+          <li>Everything else in the middle</li>
+        </ul>
+        <p id="check-line" class="state" role="status"></p>
+        <div id="check-setup"></div>
+        <div class="choices">
+          <button id="begin" class="primary">Begin</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ended" class="menu ended" hidden>
+      <div class="menu-body">
+        <p class="quiet">The carrier is gone. All five missions are flown.</p>
+        <h1 id="rank"></h1>
+        <dl id="score" class="score"></dl>
+        <div id="ended-setup"></div>
+        <div class="choices">
+          <button id="fly-again" class="primary">Fly again</button>
+        </div>
+        <p class="quiet">On the deck: pull both faders down, then press PLAY.</p>
+      </div>
+    </div>
+
+    <main id="menu" class="menu">
+      <div class="menu-body">
+        <h1 id="wordmark" class="wordmark" data-brand></h1>
+        <p id="lead" class="lead" data-line></p>
+        <p class="touch-only">Made for a computer. Without a keyboard or a controller there is no way to steer.</p>
+        <div id="state" class="state-box">
+          <h2 id="state-title" class="state" role="status"></h2>
+          <p id="state-body"></p>
+        </div>
+        <div id="menu-setup">
+          <div id="setup" class="setup">
+            <fieldset id="pick-mission">
+              <legend>Start at</legend>
+              <div class="picks" id="missions"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Difficulty</legend>
+              <div class="picks" id="levels"></div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="choices">
+          <button id="connect" class="primary">Connect controller</button>
+          <button id="teach" class="primary" hidden>Teach it this controller</button>
+          <button id="start" disabled>Play without a controller</button>
+          <button id="again" hidden>Restart this mission</button>
+        </div>
+        <p id="loading" class="loading" role="status">Getting the ship ready</p>
+        <nav class="more" aria-label="More">
+          <button id="open-controls" class="plain">Controls</button>
+          <button id="open-settings" class="plain">Settings</button>
+        </nav>
+      </div>
+      <div id="paused-map"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; worker-src &#39;self&#39; blob:; img-src &#39;self&#39; blob: data:; connect-src &#39;self&#39; blob: data:; style-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <title>Controller monitor · DELTA JULIETT</title>
+    <script type="module" crossorigin src="../assets/monitor-DPAfhM2Y.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="../assets/emulator-D5fqfypc.js">
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-CdZ9ktUY.js">
+    <link rel="stylesheet" crossorigin href="../assets/preload-helper-C3auh6EY.css">
+    <link rel="stylesheet" crossorigin href="../assets/monitor-OHoojgZ5.css">
+  </head>
+  <body class="monitor">
+    <header class="top">
+      <div>
+        <h1>Controller monitor</h1>
+        <a href="../" data-brand></a>
+      </div>
+      <div class="connection" role="status">
+        <strong id="state-title"></strong>
+        <span id="state-body"></span>
+      </div>
+      <button id="connect" class="primary">Connect controller</button>
+    </header>
+
+    <main>
+      <section class="live">
+        <div id="deck"></div>
+        <aside>
+          <div class="last">
+            <h2>Last moved</h2>
+            <strong id="last-name">Nothing yet</strong>
+            <span id="last-value"></span>
+            <span id="last-action"></span>
+          </div>
+          <svg id="stick" viewBox="-60 -60 120 120" role="img" aria-label="Virtual stick">
+            <circle r="50" class="ring" /><circle r="3" class="centre" /><circle r="7" id="stick-dot" />
+          </svg>
+          <h2>Messages</h2>
+          <ol id="log"></ol>
+        </aside>
+      </section>
+      <p class="quiet hint">The deck above moves with your controller. You can also drag it with the mouse. Option-click (Alt on Windows) keeps a button held. An amber marker shows the game's value when a fader has not caught up with it.</p>
+
+      <section class="checks">
+        <div class="bar">
+          <h2>Hardware check</h2>
+          <span id="progress"></span>
+          <label><input type="checkbox" id="only-open" /> Show only unchecked rows</label>
+          <button id="copy" class="primary">Copy report</button>
+        </div>
+        <p id="capture" class="capture" role="status" hidden></p>
+        <div id="groups" class="groups"></div>
+      </section>
+
+      <section class="tools">
+        <div>
+          <h2>Jog turn</h2>
+          <p>Press Measure, put a finger on the platter, turn it exactly once, then let go.</p>
+          <button data-measure="deck1">Measure left jog</button>
+          <button data-measure="deck2">Measure right jog</button>
+          <p id="jog-result" class="quiet"></p>
+        </div>
+        <div>
+          <h2>Lights</h2>
+          <p id="light-step">Six short checks. Watch the controller and answer yes or no.</p>
+          <button id="light-start">Start light test</button>
+          <span id="light-answer" hidden><button data-light="yes">Yes</button> <button data-light="no">No</button></span>
+        </div>
+        <div>
+          <h2>Fader positions</h2>
+          <p>Asks the controller where every fader and knob is.</p>
+          <button id="positions">Read positions</button>
+          <p id="positions-result" class="quiet"></p>
+        </div>
+        <div>
+          <h2>Recording</h2>
+          <p>Records what you do so it can be replayed exactly.</p>
+          <button id="record">Record</button>
+          <button id="replay" disabled>Replay</button>
+          <button id="save" disabled>Save file</button>
+          <button id="load">Open file</button>
+          <input type="file" id="file" accept="application/json,.json" hidden />
+          <p id="record-result" class="quiet" role="status"></p>
+        </div>
+        <div class="wide">
+          <label for="notes"><h2>Notes</h2></label>
+          <textarea id="notes" rows="3" placeholder="Anything that looked or felt wrong. It goes into the report."></textarea>
+        </div>
+      </section>
+
+      <section>
+        <h2>What the game receives</h2>
+        <div id="actions" class="actions"></div>
+      </section>
+    </main>
+    <dialog id="report-dialog">
+      <h2>Copy this report</h2>
+      <p>The browser would not copy it for you. Select the text and copy it.</p>
+      <textarea id="report-text" rows="16" readonly></textarea>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </body>
+</html>
