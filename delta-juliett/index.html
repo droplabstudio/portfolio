@@ -11,12 +11,12 @@
     <meta property="og:title" content="DELTA JULIETT" />
     <meta property="og:description" content="A starfighter you fly with a DJ controller." />
     <title>DELTA JULIETT</title>
-    <script type="module" crossorigin src="./assets/main-CB6kovMl.js"></script>
+    <script type="module" crossorigin src="./assets/main-Bd0lDlYl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
     <link rel="modulepreload" crossorigin href="./assets/emulator-D5fqfypc.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CdZ9ktUY.js">
     <link rel="stylesheet" crossorigin href="./assets/preload-helper-C3auh6EY.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-VxBK_9Vq.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CxpSRy80.css">
   </head>
   <body class="fly">
     <canvas id="stage" tabindex="0" aria-label="Flight view"></canvas>
@@ -60,7 +60,10 @@
       <div class="menu-body">
         <h1 id="wordmark" class="wordmark" data-brand></h1>
         <p id="lead" class="lead" data-line></p>
-        <p class="touch-only">Made for a computer. Without a keyboard or a controller there is no way to steer.</p>
+        <div class="touch-only">
+          <h2 class="state">This game can only be played on a desktop.</h2>
+          <p>Open <b id="desktop-address"></b> on your computer to fly.</p>
+        </div>
         <div id="state" class="state-box">
           <h2 id="state-title" class="state" role="status"></h2>
           <p id="state-body"></p>
@@ -90,7 +93,13 @@
         </nav>
       </div>
       <div id="paused-map"></div>
-      <button id="open-sponsors" class="open-sponsors">Put your logo in the game</button>
+      <div class="corner">
+        <a id="coffee" class="button" target="_blank" rel="noopener">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8h10v5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4zM13.5 9.5H15a2 2 0 0 1 0 4h-1.6M6.5 5.5v-2M10.5 5.5v-2" /></svg>
+          Buy me a coffee
+        </a>
+        <button id="open-sponsors">Put your logo in the game</button>
+      </div>
     </main>
   </body>
 </html>
