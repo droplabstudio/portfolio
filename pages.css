@@ -1,0 +1,24 @@
+body{margin:0;background:#fff;color:#000;font:18px/1.65 Georgia,"Times New Roman",serif}
+main,footer{max-width:680px;margin:0 auto;padding:0 24px}
+main{padding-top:48px}
+h1{font-weight:normal;font-size:clamp(30px,6vw,46px);line-height:1.2;letter-spacing:.02em;margin:.4em 0 .5em}
+h2{font-weight:normal;font-size:27px;line-height:1.3;margin:2em 0 .4em}
+h3{font-size:18px;margin:1.6em 0 .2em}
+p{margin:.8em 0}
+a{color:#000}
+a:hover{background:#000;color:#fff;text-decoration:none}
+a.picture:hover{background:none}
+img{display:block;width:100%;height:auto;margin:1.4em 0 .4em}
+.note{font-size:15px;margin-top:.3em}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45;margin:1.2em 0}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #000}
+td.number{width:2em}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+li{margin:.35em 0}
+.go{font-size:21px}
+footer{padding-top:64px;padding-bottom:48px;font-size:16px}
+.home header{text-align:center;text-wrap:balance;margin-bottom:56px}
+.home header h1{margin:0 0 .3em}
+.home section{margin-bottom:72px}
+.home h2{margin:.6em 0 0}
+@media (max-width:480px){body{font-size:17px}table{font-size:15px}td,th{padding-right:9px}}

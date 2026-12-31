@@ -2,27 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src https://gc.zgo.at; connect-src https://kentaosborn.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src https://gc.zgo.at; connect-src https://kentaosborn.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-3006101529716234">
 <title>Kenta Osborn</title>
-<style>
-body{margin:0;background:#fff;color:#000;font:17px/1.6 Georgia,"Times New Roman",serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
-h1{font-weight:normal;font-size:clamp(30px,6vw,46px);letter-spacing:.02em;margin:0 0 .9em}
-ul{list-style:none;margin:0;padding:0}
-li{margin:.35em 0}
-a{color:#000}
-a:hover{background:#000;color:#fff;text-decoration:none}
-</style>
+<meta name="description" content="Things Kenta Osborn has made for the browser: Delta Juliett, a starfighter flown with a DJ controller, and The Hotel of Babel, a hotel of every possible room.">
+<link rel="canonical" href="https://kentaosborn.com/">
+<meta property="og:title" content="Kenta Osborn">
+<meta property="og:description" content="Things Kenta Osborn has made for the browser: Delta Juliett, a starfighter flown with a DJ controller, and The Hotel of Babel, a hotel of every possible room.">
+<meta property="og:image" content="https://kentaosborn.com/pictures/jet.jpg">
+<link rel="stylesheet" href="pages.css">
 <script data-goatcounter="https://kentaosborn.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
-<body>
+<body class="home">
+<main>
+<header>
 <h1>Kenta Osborn</h1>
-<ul>
-<li><a href="https://www.instagram.com/kentaosborn/">@kentaosborn</a></li>
-<li><a href="/hotel-of-babel/">The Hotel of Babel</a></li>
-<li><a href="/delta-juliett/">Delta Juliett</a></li>
-</ul>
+<p>Things I've made that open in your browser. They're free, and there's nothing to install.</p>
+<p><a href="https://www.instagram.com/kentaosborn/">@kentaosborn</a></p>
+</header>
+
+<section>
+<a class="picture" href="/delta-juliett/"><img src="pictures/jet.jpg" alt="A green starfighter with white stripes flying between asteroids" width="1280" height="720"></a>
+<h2><a href="/delta-juliett/">Delta Juliett</a></h2>
+<p>A starfighter you fly with a DJ controller. The left wheel steers, one fader is the engines, the other is the hyperdrive, and the pads fire your weapons. There are five missions and a tutorial. You can also play it with a keyboard or a gamepad.</p>
+<p><a href="/delta-juliett/">Play it</a> on a computer, read <a href="/delta-juliett-guide/">the guide</a>, or see <a href="/making-delta-juliett/">how it was made</a>.</p>
+</section>
+
+<section>
+<a class="picture" href="/hotel-of-babel/"><img src="pictures/hotel-of-babel.png" alt="A line drawing of an enormous hotel with hundreds of windows" width="1280" height="590" loading="lazy"></a>
+<h2><a href="/hotel-of-babel/">The Hotel of Babel</a></h2>
+<p>A hotel that holds every room that could ever be furnished. Place your own furniture the way it stands at home, and the hotel tells you which floor, hallway and door that exact room is behind. It was always there.</p>
+<p>The rooms aren't stored anywhere. Each one is worked out from its door number, and the sum runs backwards too, which is how it finds yours. It's based on Jorge Luis Borges' story about a library of every possible book, and on Jonathan Basile's website <a href="https://libraryofbabel.info/">libraryofbabel.info</a>.</p>
+<p><a href="/hotel-of-babel/">Walk in</a></p>
+</section>
+</main>
 </body>
 </html>
