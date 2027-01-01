@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39; https://gc.zgo.at; worker-src &#39;self&#39; blob:; img-src &#39;self&#39; blob: data:; connect-src &#39;self&#39; blob: data: https://kentaosborn.goatcounter.com; style-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39; https://gc.zgo.at; worker-src &#39;self&#39; blob:; img-src &#39;self&#39; blob: data:; connect-src &#39;self&#39; blob: data: https://kentaosborn.goatcounter.com https://delta-juliett-scores.osbornkenta.workers.dev; style-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,12 +11,12 @@
     <meta property="og:title" content="DELTA JULIETT" />
     <meta property="og:description" content="A starfighter you fly with a DJ controller." />
     <title>DELTA JULIETT</title>
-    <script type="module" crossorigin src="./assets/main-Bwl1Co4H.js"></script>
+    <script type="module" crossorigin src="./assets/main-BdnnqSun.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
     <link rel="modulepreload" crossorigin href="./assets/emulator-D5fqfypc.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CdZ9ktUY.js">
     <link rel="stylesheet" crossorigin href="./assets/preload-helper-C3auh6EY.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-CncRmIA0.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-SyxCEnMO.css">
   </head>
   <body class="fly">
     <canvas id="stage" tabindex="0" aria-label="Flight view"></canvas>
@@ -48,11 +48,14 @@
         <p class="quiet">The carrier is gone. All five missions are flown.</p>
         <h1 id="rank"></h1>
         <dl id="score" class="score"></dl>
-        <div id="ended-setup"></div>
-        <div class="choices">
-          <button id="fly-again" class="primary">Fly again</button>
+        <section id="sign-in" class="sign-in" hidden></section>
+        <div id="after">
+          <div id="ended-setup"></div>
+          <div class="choices">
+            <button id="fly-again" class="primary">Fly again</button>
+          </div>
+          <p class="quiet">On the deck: pull both faders down, then press PLAY.</p>
         </div>
-        <p class="quiet">On the deck: pull both faders down, then press PLAY.</p>
       </div>
     </div>
 
@@ -90,6 +93,7 @@
         <nav class="more" aria-label="More">
           <button id="open-controls" class="plain">Controls</button>
           <button id="open-settings" class="plain">Settings</button>
+          <button id="open-leaders" class="plain" hidden>Leaderboard</button>
           <a class="plain" href="./privacy/">Privacy</a>
         </nav>
       </div>
