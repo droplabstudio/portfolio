@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://gc.zgo.at; connect-src https://kentaosborn.goatcounter.com; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I9M3ZmktDQqOhNvg4uhMPXPL3gjKqh4JJt/GiU2l1uA=' https://gc.zgo.at; connect-src https://kentaosborn.goatcounter.com; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Hotel of Babel</title>
@@ -225,7 +225,7 @@ td.n{white-space:nowrap}
       <tr><td>Address form</td><td>Hexagon · wall · shelf · volume · page</td><td>Floor · hallway · room</td></tr>
       <tr><td>Longest name</td><td>Hexagon names of about 3,260 base-36 characters</td><td id="nFl"></td></tr>
     </tbody></table></div>
-  <p class="small" style="margin-top:16px">The sample bedroom is an example layout. Room codes are permanent: the same code opens the same room for anyone.</p>
+  <p class="small" style="margin-top:16px">The sample bedroom is an example layout. Room codes are permanent: the same code opens the same room for anyone. The room you build is saved only in your own browser. <a href="/delta-juliett/privacy/">Privacy</a></p>
 </section>
 
 <script>
@@ -709,14 +709,12 @@ function route(){const h=location.hash.slice(1);if(h.startsWith('r-')){const i=p
  if(h==='search'||h==='find'||h==='about'){show(h);return}show('home')}
 window.addEventListener('hashchange',route);
 {const s=M.toString();$('nRooms').textContent=`6 × 56^144 ≈ ${s[0]}.${s.slice(1,3)} × 10^${s.length-1} doors`;$('nFl').textContent=`Floor numbers up to ${TOPFLOOR.toString().length} digits`;$('aTop').textContent=fmtF(TOPFLOOR)}
-function start(d){d=d||{};let saved=null;try{saved=JSON.parse(localStorage.getItem('babelTowerRoom2')||'null')}catch(e){}
+function start(){let saved=null;try{saved=JSON.parse(localStorage.getItem('babelTowerRoom2')||'null')}catch(e){}
  if(saved&&!Array.isArray(saved)&&typeof saved==='object')saved={d:saved.d,s:saved.s};else saved={d:saved,s:0};
- const dd=d.draft||saved.d,ds=d.draft?d.dshape:saved.s;dshape=Number.isInteger(ds)&&ds>=0&&ds<NS?ds:0;
+ const dd=saved.d,ds=saved.s;dshape=Number.isInteger(ds)&&ds>=0&&ds<NS?ds:0;
  draft=(Array.isArray(dd)&&dd.length===N&&dd.every(v=>Number.isInteger(v)&&v>=0&&v<K))?build(dd,dshape):(dshape=0,sample());
- try{if(d.floor){floor=BigInt(d.floor);hl=d.hl|0;rm=d.rm|0;tier=d.tier|0||2;if(d.bSy!=null)bSy=d.bSy}}catch(e){}
- if(d.hash!==undefined&&d.hash!==location.hash)setHash(d.hash||null);route()}
-window.claude?.hot?.snapshot?.(()=>({hash:location.hash,draft:canon(draft),dshape,tier,floor:floor.toString(),hl,rm,bSy}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+ route()}
+start();
 }
 </script>
 </body></html>
